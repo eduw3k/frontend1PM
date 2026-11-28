@@ -6,6 +6,7 @@ import { PaginaCategoriasComponent } from './components/layout/pagina-categorias
 import { ProdutoDetailsComponent } from './components/produto/produto-details/produto-details.component';
 import { PaginaAdmin } from './components/layout/pagina-admin/pagina-admin.component';
 import { CarrinhoComponent } from './components/layout/carrinho/carrinho.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,7 @@ export const routes: Routes = [
   {
     path: '',
     component: PrincipalComponent,
+        canActivateChild: [authGuard],
     children: [
       {
         path: 'produtos',

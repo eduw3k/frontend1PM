@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -14,34 +15,24 @@ export class LoginComponent {
   usuario = '';
   senha = '';
 
-  constructor(private router: Router) {}
+    constructor(private router: Router, private http: HttpClient) {}
 
 entrar(): void {
-  if (this.usuario === 'admin' && this.senha === '1234') {
-    Swal.fire({
-      title: 'Login realizado!',
-      text: 'Bem-vindo, administrador.',
-      icon: 'success',
-      confirmButtonText: 'Continuar'
-    }).then(() => {
-      this.router.navigate(['/admin']);
-    });
-  } else if (this.usuario === 'usuario' && this.senha === '1234') {
-    Swal.fire({
-      title: 'Login realizado!',
-      text: 'Bem-vindo à Studium Personalizar.',
-      icon: 'success',
-      confirmButtonText: 'Continuar'
-    }).then(() => {
-      this.router.navigate(['/produtos']);
-    });
-  } else {
-    Swal.fire({
-      title: 'Login inválido!',
-      text: 'Usuário ou senha incorretos.',
-      icon: 'error',
-      confirmButtonText: 'OK'
+  const credenciais = {
+      username: this.usuario,
+      password: this.senha
+    };
+
+    this.http.post('http://localhost:8081/api/login', credenciais, {
+      responseType: 'text'
+    }).subscribe({
+      next: (token) => {
+        sessionStorage.setItem('studium_token', token);
+        this.router.navigate(['/produtos']);
+      },
+      error: () => {
+        Swal.fire('Não foi possível entrar', 'Confira os dados e tente novamente.', 'error');
+      }
     });
   }
-}
 }
