@@ -77,16 +77,6 @@ export class NavbarComponent implements OnInit {
   }
 
   solicitarSenhaAdmin(): void {
-  const senha = prompt('Digite a senha do administrador:');
-
-  if (senha === null) {
-    return;
-  }
-
-  if (senha === '1234') {
-    this.router.navigate(['/admin']);
-  } else {
-    alert('Senha incorreta. Acesso negado.');
-  }
+  this.router.navigate(['/admin']);
 }
 }
