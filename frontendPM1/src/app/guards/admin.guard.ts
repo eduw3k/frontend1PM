@@ -16,7 +16,7 @@ export const adminGuard: CanActivateFn = () => {
       .replace(/_/g, '/');
     const { role } = JSON.parse(atob(payload));
 
-    if (role === 'ROLE_ADMIN') {
+    if (role === 'ADMIN') {
       return true;
     }
 
