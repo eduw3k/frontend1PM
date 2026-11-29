@@ -7,6 +7,7 @@ import { ProdutoDetailsComponent } from './components/produto/produto-details/pr
 import { PaginaAdmin } from './components/layout/pagina-admin/pagina-admin.component';
 import { CarrinhoComponent } from './components/layout/carrinho/carrinho.component';
 import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -45,7 +46,8 @@ export const routes: Routes = [
       },
       {
         path: 'admin',
-        component: PaginaAdmin
+        component: PaginaAdmin,
+        canActivate: [adminGuard]
       }
     ]
   }
