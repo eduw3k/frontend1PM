@@ -1,7 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const api = 'http://localhost:8081';
+  const api = environment.apiUrl;
   const token = sessionStorage.getItem('studium_token');
 
   if (!token || !req.url.startsWith(`${api}/`) || req.url === `${api}/api/login`) {

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,7 @@ entrar(): void {
       password: this.senha
     };
 
-    this.http.post('http://localhost:8081/api/login', credenciais, {
+    this.http.post(`${environment.apiUrl}/api/login`, credenciais, {
       responseType: 'text'
     }).subscribe({
       next: (token) => {

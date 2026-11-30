@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 import { Observable, catchError, throwError, map } from 'rxjs';
 import { Produtos } from '../models/produtos';
 
@@ -7,7 +8,7 @@ import { Produtos } from '../models/produtos';
   providedIn: 'root'
 })
 export class ProdutoService {
-  private apiUrl = 'http://localhost:8081/produtos';
+  private apiUrl = `${environment.apiUrl}/produtos`;
 
   constructor(private http: HttpClient) {}
 
