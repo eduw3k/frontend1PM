@@ -72,7 +72,25 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['/produtos']);
   }
 
+  isAdmin(): boolean {
+    const token = sessionStorage.getItem('studium_token');
+
+    if (!token) {
+      return false;
+    }
+
+    try {
+      const payload = token.split('.')[1]
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
+      return JSON.parse(atob(payload)).role === 'ADMIN';
+    } catch {
+      return false;
+    }
+  }
+
   sair(): void {
+    sessionStorage.removeItem('studium_token');
     this.router.navigate(['/login']);
   }
 

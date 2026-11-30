@@ -41,9 +41,11 @@
           </button>
 
           <div class="account-menu">
-           <button type="button" (click)="solicitarSenhaAdmin()">
-           Área do administrador
-           </button>
+            @if (isAdmin()) {
+              <button type="button" (click)="solicitarSenhaAdmin()">
+                Área do administrador
+              </button>
+            }
 
             <button type="button" (click)="sair()">
               Sair
