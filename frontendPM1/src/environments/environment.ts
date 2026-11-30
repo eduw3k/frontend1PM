@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'http://COLE_AQUI_O_IP:8080'
+  apiUrl: 'http://3.19.237.84:8080'
 };
