@@ -110,14 +110,20 @@ export class ProdutoService {
   }
 
   listarPorCategoria(id: number): Observable<Produtos[]> {
-  return this.http.get<Produtos[]>(
-    `${this.apiUrl}/categoria/${id}`
-  );
-}
+    return this.http.get<any[]>(
+      `${this.apiUrl}/categoria/${id}`
+    ).pipe(
+      map(produtos => produtos.map(produto => this.converterProduto(produto))),
+      catchError(this.tratarErro)
+    );
+  }
 
-listarPorSubcategoria(id: number): Observable<Produtos[]> {
-  return this.http.get<Produtos[]>(
-    `${this.apiUrl}/subcategoria/${id}`
-  );
-}
+  listarPorSubcategoria(id: number): Observable<Produtos[]> {
+    return this.http.get<any[]>(
+      `${this.apiUrl}/subcategoria/${id}`
+    ).pipe(
+      map(produtos => produtos.map(produto => this.converterProduto(produto))),
+      catchError(this.tratarErro)
+    );
+  }
 }
