@@ -50,3 +50,29 @@
   color: white;
   font-weight: bold;
 }
+
+.login-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.ajuda-cadastro {
+  margin: -12px 0 20px;
+  color: #555;
+}
+
+.alternar-formulario {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+.login-card .link-button {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #3f73ce;
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+}

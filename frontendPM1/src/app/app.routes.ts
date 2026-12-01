@@ -17,7 +17,13 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginComponent
+    component: LoginComponent,
+    data: { modoCadastro: false }
+  },
+  {
+    path: 'cadastro',
+    component: LoginComponent,
+    data: { modoCadastro: true }
   },
   {
     path: '',
